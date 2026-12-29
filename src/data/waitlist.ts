@@ -1,3 +1,4 @@
+import { neon } from "@neondatabase/serverless";
 import { z } from "zod";
 
 export type JoinResult = { ok: boolean; message: string };
@@ -16,20 +17,18 @@ export async function joinWaitlist(form: FormData): Promise<JoinResult> {
   const entry = signUp.safeParse({ email: form.get("email") ?? "", wish: form.get("wish") || undefined });
   if (!entry.success) return { ok: false, message: "Enter a full email address, like name@example.com." };
 
-  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
-  if (!url || !key) return { ok: false, message: "The list isn’t open yet. Try again in a few days." };
+  const url = process.env.DATABASE_URL;
+  if (!url) return { ok: false, message: "The list isn’t open yet. Try again in a few days." };
 
   try {
-    const res = await fetch(`${url}/rest/v1/waitlist?on_conflict=email`, {
-      method: "POST",
-      headers: { apikey: key, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal" },
-      body: JSON.stringify(entry.data),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) throw new Error(`Supabase answered ${res.status}`);
+    const sql = neon(url, { fetchOptions: { signal: AbortSignal.timeout(8000) } });
+    const { email, wish = null } = entry.data;
+    await sql`insert into waitlist (email, wish) values (${email}, ${wish}) on conflict (email) do nothing`;
     return { ok: true, message: JOINED };
   } catch (error) {
-    console.error("waitlist sign-up failed", error instanceof Error ? error.message : "unknown error");
+    // Postgres puts the rejected row in its messages, so log the code and never the text.
+    const { name, code } = error as { name?: string; code?: string };
+    console.error("waitlist sign-up failed", { name, code });
     return { ok: false, message: "That didn’t save. Try again in a minute." };
   }
 }

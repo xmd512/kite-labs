@@ -4,7 +4,7 @@ A guide to in-person places in Austin, with each place's phone rule as checked d
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript 6 (eslint-config-next does not support 7 yet), Tailwind 4, Zod 4, pnpm, Node 22+. Vitest, and Playwright with axe. Supabase holds the waitlist only.
+Next.js 16 (App Router), React 19, TypeScript 6 (eslint-config-next does not support 7 yet), Tailwind 4, Zod 4, pnpm, Node 22+. Vitest, and Playwright with axe. Neon Postgres holds the waitlist only.
 
 Next.js ships its own docs: read `node_modules/next/dist/docs/` before using an API from memory.
 

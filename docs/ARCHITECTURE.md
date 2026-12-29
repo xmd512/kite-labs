@@ -6,7 +6,7 @@ content/austin/*.json ──> src/data/places ──> src/domain ──┬─> p
                                                            ├─> /austin/*.md (Markdown)
                                                            └─> /mcp (MCP tools)
 
-waitlist form ──> server action ──> src/data/waitlist ──> Supabase
+waitlist form ──> server action ──> src/data/waitlist ──> Neon
 ```
 
 ## Decisions
@@ -31,5 +31,5 @@ waitlist form ──> server action ──> src/data/waitlist ──> Supabase
 |---|---|
 | A venue changes its rule or price | Every record shows the date checked; `pnpm check:sources` finds quotes that have disappeared |
 | A saved copy is out of date offline | It refreshes on the next visit with a signal; pages show the date each place was checked |
-| Supabase is down or not configured | The form says so and keeps the address typed in; the guide is unaffected |
+| Neon is down or not configured | The form says so and keeps the address typed in; the guide is unaffected |
 | Agents send heavy traffic | API responses are cached at the CDN; rate limits belong in the Vercel Firewall |
