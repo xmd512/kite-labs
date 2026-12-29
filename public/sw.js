@@ -24,7 +24,7 @@ async function saveAll() {
   const { version, pages } = await list.clone().json();
   const name = PREFIX + version;
   const cache = await caches.open(name);
-  if (await cache.match(DONE)) return;
+  if (await cache.match(DONE)) return forgetOthers(name);
 
   const assets = new Set();
   await inBatches(pages, async (page) => {
@@ -36,7 +36,11 @@ async function saveAll() {
   });
   await inBatches([...assets], (asset) => cache.add(asset));
   await cache.put(DONE, list);
+  await forgetOthers(name);
+}
 
+/** Older copies would answer first. Also run when nothing is new, in case the last clean-up was cut short. */
+async function forgetOthers(name) {
   for (const key of await caches.keys()) {
     if (key.startsWith(PREFIX) && key !== name) await caches.delete(key);
   }
@@ -49,16 +53,42 @@ async function inBatches(items, work, size = 6) {
 // Pages vary by Accept so that agents can ask for Markdown. Here it is always a browser.
 const saved = (request) => caches.match(request, { ignoreVary: true });
 
+/** Shared links pick up extra parameters, so fall back to the address the page was saved under. */
+async function savedPage(request) {
+  const { pathname, searchParams } = new URL(request.url);
+  let plain = pathname;
+  if (pathname.startsWith("/tonight/")) {
+    const set = searchParams.get("set");
+    plain += `?phone=${searchParams.get("phone") ?? "any"}${set ? `&set=${set}` : ""}`; // As tonightPath writes it.
+  }
+  return (await saved(request)) ?? (await saved(plain));
+}
+
+/** Resolves to nothing if the network has not answered in time. */
+function inTime(network) {
+  network.catch(() => {}); // The caller handles it; this stops a late failure being reported twice.
+  return Promise.race([network, new Promise((resolve) => setTimeout(resolve, PATIENCE_MS))]);
+}
+
 async function page(request) {
   const network = fetch(request);
-  network.catch(() => {}); // Handled below; this stops a late failure being reported twice.
-  const slow = new Promise((resolve) => setTimeout(resolve, PATIENCE_MS));
   try {
-    const quick = await Promise.race([network, slow]);
-    return quick ?? (await saved(request)) ?? (await network);
+    const quick = await inTime(network);
+    return quick ?? (await savedPage(request)) ?? (await network);
   } catch {
-    return (await saved(request)) ?? (await saved("/offline")) ?? Response.error();
+    return (await savedPage(request)) ?? (await saved("/offline")) ?? Response.error();
   }
+}
+
+/**
+ * Links inside Kite fetch page data instead of navigating. When that stalls and
+ * the page is saved, fail the fetch: Next.js then navigates, and page() answers.
+ */
+async function pageData(request) {
+  const network = fetch(request);
+  const quick = await inTime(network);
+  if (quick) return quick;
+  return (await savedPage(request)) ? Response.error() : network;
 }
 
 self.addEventListener("fetch", (event) => {
@@ -66,6 +96,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (request.mode === "navigate") event.respondWith(page(request));
+  else if (request.headers.get("RSC")) event.respondWith(pageData(request));
   else if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(saved(request).then((hit) => hit ?? fetch(request)));
   }

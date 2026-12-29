@@ -21,7 +21,7 @@ waitlist form ──> server action ──> src/data/waitlist ──> Neon
 
 **One sun, carried from page to page.** The canvas (`src/light`) lives in the root layout and reads CSS variables on `<body>`. Each page sets them through `data-scene` and `data-mood`, so the sun glides between pages and drops as you get closer to leaving.
 
-**The whole guide is saved on the phone.** After the first visit, `public/sw.js` saves every page listed in `/offline.json` (about 100) as one versioned copy. A new deployment has a new version; the old copy is deleted only once the new one is complete. Online, the network answers first; after four seconds, or with no signal, the saved copy does.
+**The whole guide is saved on the phone.** After the first visit, `public/sw.js` saves every page listed in `/offline.json` (about 100) as one versioned copy. A new deployment has a new version; the old copy is deleted only once the new one is complete. Online, the network answers first; after four seconds, or with no signal, the saved copy does. A link tapped inside Kite can take twice that on a stalled signal, because Next.js asks for page data before it navigates.
 
 **No user accounts or tracking.** Leaving quickly is the goal, so there is nothing to bring people back to.
 
