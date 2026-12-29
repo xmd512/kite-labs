@@ -52,6 +52,18 @@ test("with no signal, the pass form says so and keeps what you typed", async ({ 
   await expect(page.getByLabel("Email")).toHaveValue("sam@example.com");
 });
 
+test("someone who sends the pass form too often is told to wait, and keeps what they typed", async ({ page }) => {
+  await page.route("**/pass", (route) =>
+    route.request().method() === "POST" ? route.fulfill({ status: 429, body: "Too Many Requests" }) : route.fallback(),
+  );
+  await page.goto("/pass");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Email").fill("sam@example.com");
+  await page.getByRole("button", { name: "Join the list" }).click();
+  await expect(page.getByText("wait ten minutes")).toBeVisible();
+  await expect(page.getByLabel("Email")).toHaveValue("sam@example.com");
+});
+
 test("it can be installed", async ({ page, request }) => {
   await page.goto("/install");
   const manifest = await (await request.get("/manifest.webmanifest")).json();

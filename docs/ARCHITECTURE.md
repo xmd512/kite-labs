@@ -32,4 +32,5 @@ waitlist form ──> server action ──> src/data/waitlist ──> Neon
 | A venue changes its rule or price | Every record shows the date checked; `pnpm check:sources` finds quotes that have disappeared |
 | A saved copy is out of date offline | It refreshes on the next visit with a signal; pages show the date each place was checked |
 | Neon is down or not configured | The form says so and keeps the address typed in; the guide is unaffected |
+| A script floods the pass form | The Vercel Firewall rule "Limit form posts" allows 20 posts in 10 minutes per IP address. It covers every path except `/mcp`, because Next.js accepts the form action on any page |
 | Agents send heavy traffic | API responses are cached at the CDN; rate limits belong in the Vercel Firewall |
