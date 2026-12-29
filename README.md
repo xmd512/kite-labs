@@ -1,67 +1,23 @@
-# Kite - Find humans, hangout
+# Kite
 
-A modern web application that allows users to connect their Meetup.com and Eventbrite accounts, discover people with similar interests, and jump into quick voice and video chats.
+Kite finds good places to be in person in Austin (bathhouses, saunas, padel, coworking, rooftops, clubs) and tells you each place's phone rule in its own words. You get three places at a time. Pick one, and the screen goes dark.
 
-## Features
+Live at [kite.xavier.engineering](https://kite.xavier.engineering).
 
-- Connect Meetup.com and Eventbrite accounts
-- Discover people with similar interests
-- Real-time voice and video chat
-- Modern, responsive UI with shadcn components
-- Secure OAuth integration
-- WebRTC-based communication
+## Run it
 
-## Tech Stack
+Needs Node 22 or later and pnpm.
 
-- **Frontend:** Next.js with TypeScript
-- **UI Components:** shadcn
-- **Styling:** Tailwind CSS
-- **Authentication:** NextAuth.js
-- **Real-time Communication:** WebRTC with Socket.io
-- **API Integration:** Meetup.com and Eventbrite APIs
-
-## Getting Started
-
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env.local` file with the following variables:
-   ```
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=your-secret-key
-   MEETUP_CLIENT_ID=your-meetup-client-id
-   MEETUP_CLIENT_SECRET=your-meetup-client-secret
-   EVENTBRITE_CLIENT_ID=your-eventbrite-client-id
-   EVENTBRITE_CLIENT_SECRET=your-eventbrite-client-secret
-   ```
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-## Project Structure
-
-```
-src/
-├── app/              # Next.js app directory
-├── components/       # Reusable UI components
-├── lib/             # Utility functions and configurations
-├── hooks/           # Custom React hooks
-├── types/           # TypeScript type definitions
-└── styles/          # Global styles
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm check        # lint, typecheck, unit tests
+pnpm build && pnpm test:e2e
 ```
 
-## Contributing
+Copy `.env.example` to `.env.local` to turn on the waitlist. Everything else works without it.
 
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a new Pull Request
+## More
 
-## License
-
-MIT 
+- [How it is built](docs/ARCHITECTURE.md)
+- [Adding or rechecking a place](docs/PLACES.md)
