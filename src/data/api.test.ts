@@ -35,6 +35,12 @@ describe("JSON API", () => {
     expect((await res.json()).error).toContain("mood");
   });
 
+  it.each(["", "abc", "-5"])("rejects maxPriceUsd=%j instead of matching nothing", async (price) => {
+    const res = await get(`?maxPriceUsd=${price}`);
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toContain("maxPriceUsd");
+  });
+
   it("returns 404 for a place we don't have", async () => {
     expect((await one(new Request("https://kite.test"), params("nope"))).status).toBe(404);
     expect((await markdown(new Request("https://kite.test"), params("nope"))).status).toBe(404);
@@ -45,6 +51,14 @@ describe("JSON API", () => {
     const names = spec.paths["/api/places"].get.parameters.map((p: { name: string }) => p.name);
     expect(names).toEqual(Object.keys(querySchema.shape));
   });
+
+  it("documents every field it returns", async () => {
+    const spec = await openapi().json();
+    const { properties } = spec.paths["/api/places/{slug}"].get.responses[200].content["application/json"].schema;
+    const place = await (await one(new Request("https://kite.test"), params("sauna-house-north-loop"))).json();
+    expect(Object.keys(properties)).toEqual(expect.arrayContaining(Object.keys(place)));
+    expect(Object.keys(properties.phone.properties)).toEqual(expect.arrayContaining(Object.keys(place.phone)));
+  });
 });
 
 describe("MCP", () => {
@@ -54,6 +68,12 @@ describe("MCP", () => {
     expect(result.structuredContent.places.map((p: { slug: string }) => p.slug)).toEqual(
       api.places.map((p: { slug: string }) => p.slug),
     );
+  });
+
+  it("rejects a null price limit instead of matching nothing", async () => {
+    const result = await callTool("find_places", { mood: "heat", maxPriceUsd: null });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("maxPriceUsd");
   });
 
   it("returns one place with its quote and source", async () => {

@@ -14,7 +14,7 @@ const handler = createMcpHandler(
       {
         title: "Find places in Austin",
         description:
-          "Find in-person places in Austin, Texas (bathhouses, saunas, padel, coworking, rooftops, clubs) and their phone rules. Results come clearest phone rule first. Suggest at most three. A null value or 'not_stated' means unconfirmed, not allowed.",
+          "Find in-person places in Austin, Texas (bathhouses, saunas, padel, coworking, rooftops, clubs) and their phone rules. Results come in sets of three: clearest phone rule first, but with kinds of place mixed within a set, so check each phone rule. Suggest at most three. A null value or 'not_stated' means unconfirmed, not allowed.",
         inputSchema: querySchema,
         annotations: readOnly,
       },
