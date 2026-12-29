@@ -16,6 +16,12 @@ describe("describing a place", () => {
     expect(md).toContain("The Paper");
   });
 
+  it("says when a place has closed or has not opened, since its address still answers", () => {
+    expect(toMarkdown(makePlace({ status: "closed" }))).toContain("has closed");
+    expect(toMarkdown(makePlace({ status: "opening" }))).toContain("Not open yet");
+    expect(toMarkdown(makePlace())).not.toMatch(/has closed|Not open yet/);
+  });
+
   it("lists what could not be confirmed instead of leaving it out", () => {
     const place = makePlace({ hours: null, visitPriceUsd: null });
     expect(unconfirmed(place)).toEqual(expect.arrayContaining(["opening hours", "price of a single visit"]));
