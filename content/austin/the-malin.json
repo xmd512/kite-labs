@@ -29,8 +29,8 @@
   "websiteUrl": "https://themalin.co/locations/east-austin/",
   "bookingUrl": "https://themalin.co/book-a-tour/",
   "phone": {
-    "level": "allowed",
-    "summary": "Phones are fine. Take calls in a booth.",
+    "level": "not_stated",
+    "summary": "It doesn’t say whether phones are welcome. It asks you to take calls in a booth.",
     "quote": "we ask that calls be limited to the designated phone booths where possible",
     "sourceUrl": "https://themalin.co/faq/",
     "photos": "No photos or filming of other people without their consent.",
