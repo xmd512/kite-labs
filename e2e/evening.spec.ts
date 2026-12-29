@@ -84,13 +84,20 @@ test("choosing a date brings the light back", async ({ page }) => {
   await expect(page.locator(".lights-out")).toHaveCount(0);
 });
 
-test("the light stays on while the date field is in use", async ({ page }) => {
+test("a date field in use keeps the light on for longer, but not for good", async ({ page }) => {
   await page.clock.install();
   await page.goto(GO);
   await page.getByLabel("Going later?").focus();
   await nightfall(page);
   await expect(page.locator(".lights-out")).toHaveCount(0);
   await page.getByLabel("Going later?").blur();
+  await nightfall(page);
+  await page.getByRole("button", { name: /Have a good night/ }).waitFor();
+
+  // Put down with the field still focused, as happens after a date is picked.
+  await page.reload();
+  await page.getByLabel("Going later?").focus();
+  await page.clock.fastForward(61_000);
   await nightfall(page);
   await expect(page.getByRole("button", { name: /Have a good night/ })).toBeVisible();
 });

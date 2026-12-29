@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const WAIT_MS = 3_000;
+/** A phone's own date picker tells the page nothing until it closes, so a field in use gets longer. */
+const FIELD_WAIT_MS = 60_000;
 const FADE_MS = 20_000;
-const TOUCHES = ["pointerdown", "keydown", "input", "focusin", "scroll"] as const;
+const TOUCHES = ["pointerdown", "keydown", "input", "focusin", "focusout", "scroll"] as const;
 
 type State = "lit" | "fading" | "dark";
 
@@ -32,8 +34,8 @@ export function Lights({ children }: { children: React.ReactNode }) {
     let timer: ReturnType<typeof setTimeout>;
     const wait = () => {
       clearTimeout(timer);
-      // A phone's own date picker tells the page nothing until it closes, so a field in use keeps the light on.
-      timer = setTimeout(() => (document.activeElement?.matches("input") ? wait() : setState("fading")), WAIT_MS);
+      const inField = document.activeElement?.matches("input");
+      timer = setTimeout(() => setState("fading"), inField ? FIELD_WAIT_MS : WAIT_MS);
     };
     wait();
     const release = onTouch(wait);
