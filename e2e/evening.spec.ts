@@ -84,6 +84,17 @@ test("choosing a date brings the light back", async ({ page }) => {
   await expect(page.locator(".lights-out")).toHaveCount(0);
 });
 
+test("the light stays on while the date field is in use", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(GO);
+  await page.getByLabel("Going later?").focus();
+  await nightfall(page);
+  await expect(page.locator(".lights-out")).toHaveCount(0);
+  await page.getByLabel("Going later?").blur();
+  await nightfall(page);
+  await expect(page.getByRole("button", { name: /Have a good night/ })).toBeVisible();
+});
+
 test("a phone rule nobody meets says so and offers a way on", async ({ page }) => {
   await page.goto("/tonight/work?phone=fully");
   await expect(page.getByRole("heading", { name: "Nothing that strict." })).toBeVisible();

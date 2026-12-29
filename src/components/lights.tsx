@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const WAIT_MS = 3_000;
 const FADE_MS = 20_000;
-const TOUCHES = ["pointerdown", "keydown", "input", "scroll"] as const;
+const TOUCHES = ["pointerdown", "keydown", "input", "focusin", "scroll"] as const;
 
 type State = "lit" | "fading" | "dark";
 
@@ -29,11 +29,14 @@ export function Lights({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Someone who asked for less motion gets the button, never the automatic fade.
     if (state !== "lit" || keep || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer = setTimeout(() => setState("fading"), WAIT_MS);
-    const release = onTouch(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const wait = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => setState("fading"), WAIT_MS);
-    });
+      // A phone's own date picker tells the page nothing until it closes, so a field in use keeps the light on.
+      timer = setTimeout(() => (document.activeElement?.matches("input") ? wait() : setState("fading")), WAIT_MS);
+    };
+    wait();
+    const release = onTouch(wait);
     return () => {
       clearTimeout(timer);
       release();
