@@ -95,6 +95,14 @@ test("the light stays on while the date field is in use", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Have a good night/ })).toBeVisible();
 });
 
+test("the end of a filtered list doesn't claim to be all of Austin", async ({ page }) => {
+  await page.goto("/tonight/heat?phone=fully&set=2");
+  await expect(page.getByRole("heading", { name: "That’s all that strict." })).toBeVisible();
+  await page.getByRole("link", { name: "Show any phone rule" }).click();
+  await expect(page).toHaveURL(/\/tonight\/heat\?phone=any$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Three places for heat");
+});
+
 test("a phone rule nobody meets says so and offers a way on", async ({ page }) => {
   await page.goto("/tonight/work?phone=fully");
   await expect(page.getByRole("heading", { name: "Nothing that strict." })).toBeVisible();
@@ -207,7 +215,7 @@ test("nothing moves out from under a finger, even on the narrowest screen", asyn
   }
 });
 
-for (const path of ["/", "/tonight/heat", "/tonight/move", "/austin/bathe", "/austin/the-portal", GO, "/austin", "/about", "/agents", "/pass", "/install", "/offline", "/missing"]) {
+for (const path of ["/", "/tonight/heat", "/tonight/heat?phone=fully&set=2", "/tonight/move", "/austin/bathe", "/austin/the-portal", GO, "/austin", "/about", "/agents", "/pass", "/install", "/offline", "/missing"]) {
   test(`${path} passes axe, fits its screen and has touchable controls`, async ({ page }) => {
     await page.goto(path);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();

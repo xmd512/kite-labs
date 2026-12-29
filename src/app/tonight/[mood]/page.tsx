@@ -43,16 +43,27 @@ export default async function Tonight({ params, searchParams }: Props) {
       <div data-scene="tonight" data-mood={mood} className="flex min-h-svh flex-col">
         <Header />
         <main className="shell flex flex-1 flex-col justify-end gap-6 pb-12">
-          <h1 className="title">{threes.length ? "That’s all of Austin." : "Nothing that strict."}</h1>
+          <h1 className="title">
+            {!threes.length ? "Nothing that strict." : phone === "any" ? "That’s all of Austin." : "That’s all that strict."}
+          </h1>
           <p className="max-w-md text-xl">
-            {threes.length
-              ? "You’ve seen every place we’d send you. Go with one of those."
-              : `We don’t know a place for ${label} with that phone rule yet.`}
+            {!threes.length
+              ? `We don’t know a place for ${label} with that phone rule yet.`
+              : phone === "any"
+                ? "You’ve seen every place we’d send you. Go with one of those."
+                : `You’ve seen every place we know for ${label} with that phone rule.`}
           </p>
           <p className="flex flex-wrap gap-3">
-            <Link className="button button-ink" href={tonightPath(mood, threes.length ? phone : "any")}>
-              {threes.length ? "See the first three again" : "Show any phone rule"}
-            </Link>
+            {phone !== "any" && (
+              <Link className="button button-ink" href={tonightPath(mood, "any")}>
+                Show any phone rule
+              </Link>
+            )}
+            {threes.length > 0 && (
+              <Link className={phone === "any" ? "button button-ink" : "button"} href={tonightPath(mood, phone)}>
+                {phone === "any" ? "See the first three again" : "See those again"}
+              </Link>
+            )}
           </p>
         </main>
       </div>
