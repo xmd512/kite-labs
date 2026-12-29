@@ -166,6 +166,12 @@ test.describe("without JavaScript", () => {
     await page.getByRole("link", { name: "I’m going" }).click();
     await expect(page.getByRole("link", { name: "Directions" })).toBeVisible();
   });
+  test("the pass form still answers", async ({ page }) => {
+    await page.goto("/pass");
+    await page.getByLabel("Email").fill("sam@example.com");
+    await page.getByRole("button", { name: "Join the list" }).click();
+    await expect(page.getByText("The list isn’t open yet")).toBeVisible();
+  });
 });
 
 test("the sun is actually drawn, and is a different colour from the sky", async ({ page }) => {

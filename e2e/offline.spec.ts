@@ -42,6 +42,16 @@ test("with no signal, a whole evening still works", async ({ page, context }) =>
   await expect(page.getByRole("heading", { name: "This needs a signal" })).toBeVisible();
 });
 
+test("with no signal, the pass form says so and keeps what you typed", async ({ page, context }) => {
+  await page.goto("/pass");
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await page.getByLabel("Email").fill("sam@example.com");
+  await page.getByRole("button", { name: "Join the list" }).click();
+  await expect(page.getByText("Check your signal")).toBeVisible();
+  await expect(page.getByLabel("Email")).toHaveValue("sam@example.com");
+});
+
 test("it can be installed", async ({ page, request }) => {
   await page.goto("/install");
   const manifest = await (await request.get("/manifest.webmanifest")).json();

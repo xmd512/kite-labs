@@ -1,10 +1,25 @@
 "use client";
 
-import { useActionState } from "react";
-import { join } from "@/app/pass/actions";
+import { useActionState, useSyncExternalStore } from "react";
+import { join, type JoinState } from "@/app/pass/actions";
+
+/** The form is saved for offline use, but sending it needs a signal. Without one, say so and keep what was typed. */
+async function send(previous: JoinState | null, form: FormData): Promise<JoinState> {
+  try {
+    return await join(previous, form);
+  } catch (error) {
+    console.warn("The sign-up did not reach Kite", error);
+    const typed = (name: string) => String(form.get(name) ?? "");
+    return { ok: false, message: "That didn’t send. Check your signal and try again.", email: typed("email"), wish: typed("wish") };
+  }
+}
+
+const never = () => () => {};
 
 export function JoinForm() {
-  const [result, action, pending] = useActionState(join, null);
+  // The server renders the action itself, so the form also works before, or without, JavaScript.
+  const hydrated = useSyncExternalStore(never, () => true, () => false);
+  const [result, action, pending] = useActionState(hydrated ? send : join, null);
   if (result?.ok) return <p role="status" className="text-2xl font-semibold">{result.message}</p>;
   return (
     <form action={action} className="max-w-md space-y-5">
