@@ -70,6 +70,14 @@ describe("MCP", () => {
     );
   });
 
+  it("says in its text which places have not opened yet", async () => {
+    const result = await callTool("find_places", { includeUnopened: true });
+    const notOpen = result.content[0].text.split("\n").filter((line: string) => line.includes("Not open yet"));
+    const opening = result.structuredContent.places.filter((p: { status: string }) => p.status === "opening");
+    expect(opening.length).toBeGreaterThan(0);
+    expect(notOpen).toHaveLength(opening.length);
+  });
+
   it("rejects a null price limit instead of matching nothing", async () => {
     const result = await callTool("find_places", { mood: "heat", maxPriceUsd: null });
     expect(result.isError).toBe(true);
