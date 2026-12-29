@@ -80,6 +80,7 @@ export function toMarkdown(place: Place): string {
     place.line,
     "",
     ...(place.status === "opening" ? ["**Not open yet.**", ""] : []),
+    ...(place.status === "closed" ? ["**This place has closed.**", ""] : []),
     place.about,
     "",
     `- Kind: ${CATEGORY_LABEL[place.category]}`,

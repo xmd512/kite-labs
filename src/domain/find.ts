@@ -22,9 +22,11 @@ export const querySchema = z.strictObject({
       "Minimum phone rule. fully: not allowed in the main space. somewhere: also places with phone-free areas. discouraged: also places that ask you to put it away. any: everything, including places that state no policy.",
     ),
   access: z.enum(ACCESS).optional().describe("drop_in needs no membership"),
-  maxPriceUsd: z.coerce
+  // Not z.coerce: it turns "" and null into 0, which silently matches nothing.
+  maxPriceUsd: z
     .number()
     .nonnegative()
+    .or(z.string().regex(/^\d+(\.\d+)?$/).transform(Number))
     .optional()
     .describe("Highest price for one visit. Leaves out places whose visit price is unconfirmed."),
   includeUnopened: z.stringbool().or(z.boolean()).optional().describe("Also return places that have not opened yet"),

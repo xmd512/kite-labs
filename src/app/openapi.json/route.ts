@@ -1,14 +1,20 @@
 import { z } from "zod";
 import { agentHeaders } from "@/data/headers";
-import { SITE } from "@/domain/describe";
+import { PHONE_LABEL, SITE } from "@/domain/describe";
 import { querySchema } from "@/domain/find";
 import { placeSchema } from "@/domain/place";
+
+/** What `toJson` returns: the record plus its page and a plain-words phone label. */
+const placeResponseSchema = placeSchema.extend({
+  url: z.url(),
+  phone: placeSchema.shape.phone.safeExtend({ label: z.enum(Object.values(PHONE_LABEL)) }),
+});
 
 export const dynamic = "force-static";
 
 export function GET() {
   const query = z.toJSONSchema(querySchema, { io: "input" });
-  const place = z.toJSONSchema(placeSchema);
+  const place = z.toJSONSchema(placeResponseSchema);
   const json = (schema: object) => ({ content: { "application/json": { schema } } });
   return Response.json(
     {
@@ -27,7 +33,7 @@ export function GET() {
             parameters: Object.entries(query.properties ?? {}).map(([name, schema]) => ({ name, in: "query", schema })),
             responses: {
               200: {
-                description: "Matching places, clearest phone rule first",
+                description: "Matching places in sets of three: clearest phone rule first, with kinds of place mixed within a set",
                 ...json({ type: "object", properties: { count: { type: "integer" }, places: { type: "array", items: place } } }),
               },
               400: { description: "A filter was not understood" },

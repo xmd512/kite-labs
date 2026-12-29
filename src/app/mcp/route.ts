@@ -14,14 +14,14 @@ const handler = createMcpHandler(
       {
         title: "Find places in Austin",
         description:
-          "Find in-person places in Austin, Texas (bathhouses, saunas, padel, coworking, rooftops, clubs) and their phone rules. Results come clearest phone rule first. Suggest at most three. A null value or 'not_stated' means unconfirmed, not allowed.",
+          "Find in-person places in Austin, Texas (bathhouses, saunas, padel, coworking, rooftops, clubs) and their phone rules. Results come in sets of three: clearest phone rule first, but with kinds of place mixed within a set, so check each phone rule. Suggest at most three. A null value or 'not_stated' means unconfirmed, not allowed.",
         inputSchema: querySchema,
         annotations: readOnly,
       },
       async (query) => {
         const found = inThrees(findPlaces(places, query)).flat();
         const text = found.length
-          ? found.map((p) => `${p.name} (${p.slug}): ${p.line} Phones: ${p.phone.summary}`).join("\n")
+          ? found.map((p) => `${p.name} (${p.slug}): ${p.status === "opening" ? "Not open yet. " : ""}${p.line} Phones: ${p.phone.summary}`).join("\n")
           : "Nothing matches. Try a looser phone rule or no price limit.";
         return { content: [{ type: "text", text }], structuredContent: { places: found.map(toJson) } };
       },
