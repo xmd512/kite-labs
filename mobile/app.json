@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Kite",
+    "slug": "kite",
+    "version": "1.0.0",
+    "scheme": "kite",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#a9bfe6",
+    "icon": "./assets/icon.png",
+    "platforms": ["ios", "web"],
+    "ios": {
+      "bundleIdentifier": "engineering.xavier.kite",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-status-bar",
+      ["expo-splash-screen", { "backgroundColor": "#a9bfe6", "image": "./assets/splash.png", "imageWidth": 160 }],
+      ["expo-calendar", { "writeOnlyCalendarPermission": "Kite adds the visit you choose to your calendar.", "calendarPermission": false, "remindersPermission": false }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
