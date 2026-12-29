@@ -48,8 +48,10 @@ const SCHEMA_TYPE: Record<Category, string> = {
 
 export const placeUrl = (place: Place): string => `${SITE}/austin/${place.slug}`;
 
+const dollars = (amount: number) => `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+
 export const costLine = (place: Place): string => {
-  if (place.visitPriceUsd !== null) return `From $${place.visitPriceUsd} a visit`;
+  if (place.visitPriceUsd !== null) return `From ${dollars(place.visitPriceUsd)} a visit`;
   const first = place.prices[0];
   return first ? `${first.what}: ${first.cost}` : "Price not confirmed";
 };

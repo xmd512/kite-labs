@@ -29,6 +29,11 @@ const config: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
         ],
       },
+      {
+        // The same for everyone until the next deployment, which clears this cache.
+        source: "/tonight/:mood",
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=86400" }],
+      },
     ];
   },
 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toJson, toJsonLd, toMarkdown, unconfirmed } from "./describe";
+import { costLine, toJson, toJsonLd, toMarkdown, unconfirmed } from "./describe";
 import { makePlace } from "./place.fixture";
 
 describe("describing a place", () => {
@@ -36,6 +36,11 @@ describe("describing a place", () => {
     const json = toJson(makePlace());
     expect(json.url).toBe("https://kite.xavier.engineering/austin/test-sauna");
     expect(json.phone.label).toBe("Phone-free");
+  });
+
+  it("writes prices the way people do", () => {
+    expect(costLine(makePlace({ visitPriceUsd: 27.5 }))).toBe("From $27.50 a visit");
+    expect(costLine(makePlace({ visitPriceUsd: 50 }))).toBe("From $50 a visit");
   });
 
   it("uses a specific schema.org type", () => {
