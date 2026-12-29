@@ -13,21 +13,29 @@
   "address": "301 W 5th St, Austin, TX 78701",
   "access": "drop_in",
   "visitPriceUsd": null,
-  "prices": [],
-  "hours": null,
+  "prices": [
+    {
+      "what": "Classic cocktails, daily 4pm–6pm",
+      "cost": "$14"
+    }
+  ],
+  "hours": "Sun–Wed 4pm–1am, Thu–Sat 4pm–2am",
   "age": null,
   "bring": "Upscale casual. Leave the hats, sweatpants, running shoes, t-shirts and cut-offs at home.",
-  "websiteUrl": "https://www.loboshospitality.com/",
+  "websiteUrl": "https://www.loboshospitality.com/Powder-Room.asp",
   "bookingUrl": "https://www.opentable.com/r/powder-room-austin-1",
   "phone": {
     "level": "phone_free",
-    "summary": "Your phone is taken when you arrive.",
-    "quote": "confiscates phones upon arrival",
-    "sourceUrl": "https://www.theinfatuation.com/austin/reviews/powder-room",
-    "saidBy": "The Infatuation",
+    "summary": "A host locks your phone in a box at the front desk and gives you the key.",
+    "quote": "This means here at Powder Room we do not allow cell phones.",
+    "sourceUrl": "https://www.loboshospitality.com/Powder-Room.asp",
     "checkedAt": "2026-12-28"
   },
   "sources": [
+    {
+      "label": "Powder Room",
+      "url": "https://www.loboshospitality.com/Powder-Room.asp"
+    },
     {
       "label": "The Infatuation, Sept 2026",
       "url": "https://www.theinfatuation.com/austin/reviews/powder-room"
