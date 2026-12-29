@@ -113,9 +113,9 @@ export default async function PlacePage({ params }: Props) {
                   I’m going
                 </Link>
               ) : (
-                <p className="py-3 font-semibold">Not open yet.</p>
+                <p className="py-3 font-semibold">{place.status === "closed" ? "This place has closed." : "Not open yet."}</p>
               )}
-              {place.bookingUrl && (
+              {place.bookingUrl && place.status !== "closed" && (
                 <a href={place.bookingUrl} className="link px-3">
                   {place.access === "drop_in" ? "Book on their site" : "Join on their site"}
                 </a>
