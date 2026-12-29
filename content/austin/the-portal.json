@@ -22,8 +22,8 @@
   "websiteUrl": "https://www.theportal.house/austin",
   "bookingUrl": null,
   "phone": {
-    "level": "allowed",
-    "summary": "Phones are fine. Members don’t take calls in shared rooms.",
+    "level": "not_stated",
+    "summary": "It doesn’t say whether phones are welcome. Members don’t take calls in shared rooms.",
     "quote": "We ask that members do not take calls in public spaces.",
     "sourceUrl": "https://www.theportal.house/austin",
     "checkedAt": "2026-12-28"

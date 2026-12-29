@@ -11,8 +11,8 @@ One JSON file per place in `content/austin/`. The build fails if a file doesn't 
 | `phone_free` | Phones aren't allowed in the main space |
 | `phone_free_zones` | They aren't allowed in some areas |
 | `discouraged` | The venue asks or suggests you put it away |
-| `allowed` | The venue says phones are fine, even if calls are limited |
-| `not_stated` | You looked and found nothing |
+| `allowed` | The venue says phones are fine. A limit on calls alone doesn't count: use `not_stated` and quote it |
+| `not_stated` | You looked and found no rule on phones themselves |
 
 4. Leave anything you couldn't confirm as `null`. `visitPriceUsd` is the cheapest confirmed visit for one adult; where it depends on season or residency, use the higher figure.
 5. Set both `checkedAt` dates to today, then run `pnpm check` and `pnpm check:sources`.
