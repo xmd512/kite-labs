@@ -1,0 +1,50 @@
+{
+  "slug": "the-malin",
+  "name": "The Malin East Austin",
+  "category": "coworking",
+  "moods": [
+    "work"
+  ],
+  "line": "A handsome, light-filled workspace that asks you to take calls in a booth.",
+  "about": "Shared tables, dedicated desks and private offices with two libraries and meeting rooms. Coffee, tea and pastries are included.",
+  "suits": "Working somewhere you’d bring a client.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "1515 E Cesar Chavez St, Suite 100, Austin, TX 78702",
+  "access": "members",
+  "visitPriceUsd": null,
+  "prices": [
+    {
+      "what": "Membership, 12 months",
+      "cost": "$345 a month"
+    },
+    {
+      "what": "Membership, month to month",
+      "cost": "$445 a month"
+    }
+  ],
+  "hours": "Mon–Fri 8am–7pm",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://themalin.co/locations/east-austin/",
+  "bookingUrl": "https://themalin.co/book-a-tour/",
+  "phone": {
+    "level": "allowed",
+    "summary": "Phones are fine. Take calls in a booth.",
+    "quote": "we ask that calls be limited to the designated phone booths where possible",
+    "sourceUrl": "https://themalin.co/faq/",
+    "photos": "No photos or filming of other people without their consent.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "The Malin East Austin",
+      "url": "https://themalin.co/locations/east-austin/"
+    },
+    {
+      "label": "The Malin FAQ",
+      "url": "https://themalin.co/faq/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

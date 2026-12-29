@@ -1,0 +1,55 @@
+{
+  "slug": "bathe",
+  "name": "Bathe",
+  "category": "bathhouse",
+  "moods": [
+    "heat",
+    "company",
+    "work"
+  ],
+  "line": "A social bathhouse with four saunas and a garden where devices aren’t allowed. You can work there too.",
+  "about": "Four saunas, cold plunges and mineral hot tubs around a soaking garden, with massage, classes and events. Every soak pass includes the coworking area.",
+  "suits": "A long, slow day, alone or with friends.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "2922 E Cesar Chavez St, Austin, TX 78702",
+  "access": "drop_in",
+  "visitPriceUsd": 29,
+  "prices": [
+    {
+      "what": "Late Night soak, 60 minutes at 9pm",
+      "cost": "$29"
+    },
+    {
+      "what": "Early Bird soak, Mon–Thu 8am to noon",
+      "cost": "$33"
+    },
+    {
+      "what": "Regular soak, 2 hours",
+      "cost": "$55"
+    },
+    {
+      "what": "Membership",
+      "cost": "$199 a month"
+    }
+  ],
+  "hours": "Daily 8am–10pm",
+  "age": "18 and up",
+  "bring": "Swimwear or activewear, and a water bottle. Two towels are $5.",
+  "websiteUrl": "https://www.batheaustin.com/",
+  "bookingUrl": "https://www.batheaustin.com/",
+  "phone": {
+    "level": "phone_free_zones",
+    "summary": "The soaking garden is device-free. The coworking area isn’t.",
+    "quote": "Please keep in mind the Soaking Garden is device-free.",
+    "sourceUrl": "https://www.batheaustin.com/first-timers",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Bathe, first-timers",
+      "url": "https://www.batheaustin.com/first-timers"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

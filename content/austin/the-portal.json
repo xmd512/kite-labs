@@ -1,0 +1,38 @@
+{
+  "slug": "the-portal",
+  "name": "The Portal",
+  "category": "members_club",
+  "moods": [
+    "company",
+    "work",
+    "heat"
+  ],
+  "line": "A members’ club with a rooftop pool and a 30-person sauna. Opens March 2027.",
+  "about": "The second home of a Bay Area club for founders and creators, planned with a lounge, coworking, a yoga studio and a rooftop spa.",
+  "suits": "Joining early.",
+  "status": "opening",
+  "neighbourhood": "Downtown",
+  "address": "Austin, TX (street address not confirmed)",
+  "access": "members",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": null,
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.theportal.house/austin",
+  "bookingUrl": null,
+  "phone": {
+    "level": "allowed",
+    "summary": "Phones are fine. Members don’t take calls in shared rooms.",
+    "quote": "We ask that members do not take calls in public spaces.",
+    "sourceUrl": "https://www.theportal.house/austin",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "The Portal Austin",
+      "url": "https://www.theportal.house/austin"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

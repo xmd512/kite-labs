@@ -1,0 +1,51 @@
+{
+  "slug": "soho-house",
+  "name": "Soho House Austin",
+  "category": "members_club",
+  "moods": [
+    "company",
+    "work"
+  ],
+  "line": "Three floors, a rooftop pool and a members’ bar, with phones kept to set areas.",
+  "about": "A private members’ club and hotel on Music Lane, with a rooftop pool, a wraparound terrace, a screening room and daily member events.",
+  "suits": "People who want a regular place and will pay for one.",
+  "status": "open",
+  "neighbourhood": "South Congress",
+  "address": "1011 S Congress Ave, Building 2, Suite 100, Austin, TX 78704",
+  "access": "members",
+  "visitPriceUsd": null,
+  "prices": [
+    {
+      "what": "House membership",
+      "cost": "from $937.50 a quarter"
+    },
+    {
+      "what": "Under 27",
+      "cost": "$475 a quarter"
+    }
+  ],
+  "hours": null,
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.sohohouse.com/en-us/houses/soho-house-austin",
+  "bookingUrl": "https://www.sohohouse.com/en-us/houses/soho-house-austin",
+  "phone": {
+    "level": "phone_free_zones",
+    "summary": "Phones are allowed only in certain areas.",
+    "quote": "Phones are only permitted in designated areas, a policy that helps celebrities keep a low profile.",
+    "sourceUrl": "https://www.austinmonthly.com/inside-the-trend-of-austins-private-social-clubs/",
+    "saidBy": "Austin Monthly",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Soho House Austin",
+      "url": "https://www.sohohouse.com/en-us/houses/soho-house-austin"
+    },
+    {
+      "label": "Austin Monthly",
+      "url": "https://www.austinmonthly.com/inside-the-trend-of-austins-private-social-clubs/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

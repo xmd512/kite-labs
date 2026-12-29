@@ -1,0 +1,41 @@
+{
+  "slug": "powder-room",
+  "name": "Powder Room",
+  "category": "bar",
+  "moods": [
+    "company"
+  ],
+  "line": "A speakeasy behind a sandwich shop that takes your phone at the door.",
+  "about": "A small cocktail bar behind Manny’s on West 5th. Reservations are encouraged, and walk-ins are taken first come, first served.",
+  "suits": "A date where neither of you can check anything.",
+  "status": "open",
+  "neighbourhood": "Downtown",
+  "address": "301 W 5th St, Austin, TX 78701",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": null,
+  "age": null,
+  "bring": "Upscale casual. Leave the hats, sweatpants, running shoes, t-shirts and cut-offs at home.",
+  "websiteUrl": "https://www.loboshospitality.com/",
+  "bookingUrl": "https://www.opentable.com/r/powder-room-austin-1",
+  "phone": {
+    "level": "phone_free",
+    "summary": "Your phone is taken when you arrive.",
+    "quote": "confiscates phones upon arrival",
+    "sourceUrl": "https://www.theinfatuation.com/austin/reviews/powder-room",
+    "saidBy": "The Infatuation",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "The Infatuation, Sept 2026",
+      "url": "https://www.theinfatuation.com/austin/reviews/powder-room"
+    },
+    {
+      "label": "Austin.com",
+      "url": "https://austin.com/winner/powder-room/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

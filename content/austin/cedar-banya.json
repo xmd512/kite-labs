@@ -1,0 +1,44 @@
+{
+  "slug": "cedar-banya",
+  "name": "Cedar Banya",
+  "category": "bathhouse",
+  "moods": [
+    "heat",
+    "quiet"
+  ],
+  "line": "A Russian cedar steam bath north of the city, with birch whisks and cold water.",
+  "about": "A steam room, sauna, cold plunge and lounge in Cedar Park. Public sessions run up to five hours; the rest of the week is for private groups.",
+  "suits": "An afternoon out of town.",
+  "status": "open",
+  "neighbourhood": "Cedar Park",
+  "address": "753 S Bell Blvd, Cedar Park, TX 78613",
+  "access": "drop_in",
+  "visitPriceUsd": 50,
+  "prices": [
+    {
+      "what": "One public session",
+      "cost": "$50"
+    },
+    {
+      "what": "Monthly membership",
+      "cost": "$150 a month"
+    }
+  ],
+  "hours": null,
+  "age": null,
+  "bring": "A bathing suit, a towel and flip-flops.",
+  "websiteUrl": "https://cedarbanya.com/",
+  "bookingUrl": "https://cedarbanya.com/single-visit-pass/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Cedar Banya",
+      "url": "https://cedarbanya.com/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

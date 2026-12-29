@@ -1,0 +1,53 @@
+{
+  "slug": "barton-springs",
+  "name": "Barton Springs Pool",
+  "category": "swimming",
+  "moods": [
+    "move",
+    "quiet",
+    "company"
+  ],
+  "line": "Three acres of cold spring water in Zilker Park. The original Austin plunge.",
+  "about": "A spring-fed city pool that stays at 68 to 70 degrees all year, with grass to lie on. Lifeguards are on from 8am to 6pm.",
+  "suits": "Anyone, any morning.",
+  "status": "open",
+  "neighbourhood": "Zilker",
+  "address": "2201 William Barton Dr, Austin, TX 78746",
+  "access": "drop_in",
+  "visitPriceUsd": 9,
+  "prices": [
+    {
+      "what": "Until March 13, 2027",
+      "cost": "free"
+    },
+    {
+      "what": "Adult, Austin resident",
+      "cost": "$5"
+    },
+    {
+      "what": "Adult, visitor",
+      "cost": "$9"
+    }
+  ],
+  "hours": "5am–10pm except Thursday. Thursday 5am–9am and 7pm–10pm.",
+  "age": null,
+  "bring": "A swimsuit and water in a resealable plastic bottle. No coolers or glass.",
+  "websiteUrl": "https://www.austintexas.gov/services/visit-barton-springs-pool",
+  "bookingUrl": "https://www.austintexas.gov/services/visit-barton-springs-pool",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on the city’s page. Portable speakers aren’t allowed.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "City of Austin",
+      "url": "https://www.austintexas.gov/services/visit-barton-springs-pool"
+    },
+    {
+      "label": "About the pool",
+      "url": "https://www.austintexas.gov/parks/locations/about-barton-springs-pool"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

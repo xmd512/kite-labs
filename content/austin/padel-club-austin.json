@@ -1,0 +1,52 @@
+{
+  "slug": "padel-club-austin",
+  "name": "Padel Club Austin",
+  "category": "padel",
+  "moods": [
+    "move",
+    "company"
+  ],
+  "line": "Nine outdoor courts, lit until 11:30pm, with a free clinic for beginners every Thursday.",
+  "about": "Austin’s first padel club. Courts, clinics and open play are booked by the player, so you can come alone. Friday 8pm open play is $10.",
+  "suits": "Turning up alone and leaving with three people’s names.",
+  "status": "open",
+  "neighbourhood": "South Austin",
+  "address": "511 Industrial Blvd, Austin, TX 78745",
+  "access": "drop_in",
+  "visitPriceUsd": 27.5,
+  "prices": [
+    {
+      "what": "90 minutes on court, each",
+      "cost": "$27.50 plus tax"
+    },
+    {
+      "what": "Friday open play",
+      "cost": "$10"
+    },
+    {
+      "what": "Off-peak membership",
+      "cost": "$89 a month"
+    }
+  ],
+  "hours": "Daily 7am–11:30pm",
+  "age": null,
+  "bring": "Court shoes. Rackets rent for $10.",
+  "websiteUrl": "https://padelclubaustin.com/",
+  "bookingUrl": "https://padelclubaustin.com/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Padel Club Austin",
+      "url": "https://padelclubaustin.com/"
+    },
+    {
+      "label": "Contact and FAQ",
+      "url": "https://padelclubaustin.com/contact"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
