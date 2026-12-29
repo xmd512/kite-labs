@@ -3,14 +3,14 @@
 import { useActionState, useSyncExternalStore } from "react";
 import { join, type JoinState } from "@/app/pass/actions";
 
-/** The form is saved for offline use, but sending it needs a signal. Without one, say so and keep what was typed. */
+/** The form is saved for offline use, but sending it needs a signal. Without one, or when the page is older than the site, say so and keep what was typed. */
 async function send(previous: JoinState | null, form: FormData): Promise<JoinState> {
   try {
     return await join(previous, form);
   } catch (error) {
     console.warn("The sign-up did not reach Kite", error);
     const typed = (name: string) => String(form.get(name) ?? "");
-    return { ok: false, message: "That didn’t send. Check your signal and try again.", email: typed("email"), wish: typed("wish") };
+    return { ok: false, message: "That didn’t send. Check your signal, or reload this page, and try again.", email: typed("email"), wish: typed("wish") };
   }
 }
 
