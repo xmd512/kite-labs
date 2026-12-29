@@ -12,7 +12,6 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Three good places to be in person in Austin tonight, and what each one says about phones.",
     start_url: "/",
     display: "standalone",
-    orientation: "portrait",
     background_color: SKY.dusk.field,
     theme_color: SKY.dusk.field,
     categories: ["lifestyle", "travel"],
