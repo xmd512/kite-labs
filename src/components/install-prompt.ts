@@ -23,6 +23,13 @@ export function rememberInstall(): () => void {
   };
 }
 
+/** An offer can only be shown once, so it is let go as soon as it is used. */
+export async function showOffer(): Promise<void> {
+  const held = offer;
+  set(null);
+  await held?.prompt();
+}
+
 export const currentOffer = () => offer;
 export function onOffer(listener: () => void): () => void {
   listeners.add(listener);

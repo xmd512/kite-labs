@@ -37,3 +37,21 @@ test("it can be installed", async ({ page, request }) => {
   }
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
 });
+
+test("an install offer is used once, then its button goes", async ({ page }) => {
+  await page.goto("/install");
+  const button = page.getByRole("button", { name: "Add Kite to this phone" });
+  // Sent until the page is listening.
+  await expect(async () => {
+    await page.evaluate(() => {
+      const offer = Object.assign(new Event("beforeinstallprompt"), {
+        prompt: async () => void (document.body.dataset.prompted = "yes"),
+      });
+      dispatchEvent(offer);
+    });
+    await expect(button).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await button.click();
+  await expect(button).toBeHidden();
+  await expect(page.locator("body")).toHaveAttribute("data-prompted", "yes");
+});
