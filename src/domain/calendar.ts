@@ -4,6 +4,27 @@ import { placeUrl } from "./describe";
 const stamp = (date: Date) => date.toISOString().replace(/[-:]|\.\d+Z$/g, "");
 const escape = (text: string) => text.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
 
+/** The format requires every TZID to be defined in the file. These are the US rules since 2007. */
+const AUSTIN_TIME = [
+  "BEGIN:VTIMEZONE",
+  "TZID:America/Chicago",
+  "BEGIN:DAYLIGHT",
+  "DTSTART:20070311T020000",
+  "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+  "TZOFFSETFROM:-0600",
+  "TZOFFSETTO:-0500",
+  "TZNAME:CDT",
+  "END:DAYLIGHT",
+  "BEGIN:STANDARD",
+  "DTSTART:20071104T020000",
+  "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+  "TZOFFSETFROM:-0500",
+  "TZOFFSETTO:-0600",
+  "TZNAME:CST",
+  "END:STANDARD",
+  "END:VTIMEZONE",
+];
+
 /** iCalendar lines are at most 75 bytes; longer ones continue after a space. */
 function fold(line: string): string {
   const parts: string[] = [];
@@ -28,6 +49,7 @@ export function toCalendar(place: Place, when: string): string {
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Kite//Austin//EN",
+    ...AUSTIN_TIME,
     "BEGIN:VEVENT",
     `UID:${place.slug}-${stamp(start)}@kite.xavier.engineering`,
     `DTSTAMP:${stamp(new Date())}Z`,
