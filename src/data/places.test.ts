@@ -19,6 +19,10 @@ describe("Austin records", () => {
     expect(found.map((p) => p.slug)).toEqual(["bathe", "sauna-house-north-loop"]);
   });
 
+  it("matches a price limit against the cheapest way in, such as a $10 open play", () => {
+    expect(findPlaces(places, { category: "padel", maxPriceUsd: 20 }).map((p) => p.slug)).toEqual(["padel-club-austin"]);
+  });
+
   it("has an open place for every mood", () => {
     for (const mood of ["heat", "quiet", "move", "work", "company"] as const) {
       expect(findPlaces(places, { mood }).length).toBeGreaterThanOrEqual(3);

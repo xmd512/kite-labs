@@ -13,7 +13,7 @@
   "neighbourhood": "South Austin",
   "address": "511 Industrial Blvd, Austin, TX 78745",
   "access": "drop_in",
-  "visitPriceUsd": 27.5,
+  "visitPriceUsd": 10,
   "prices": [
     {
       "what": "90 minutes on court, each",
