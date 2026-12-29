@@ -64,6 +64,26 @@ test("'Keep it lit' pressed halfway through the fade stops it for good", async (
   await expect(page.getByRole("link", { name: "Directions" })).toBeVisible();
 });
 
+test("'Keep it lit' works mid-fade for assistive tech that only sends a click", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(GO);
+  await page.clock.fastForward(4_000);
+  await expect(page.locator(".lights-out")).toBeAttached();
+  await page.getByRole("button", { name: "Keep it lit" }).dispatchEvent("click");
+  await expect(page.locator(".lights-out")).toHaveCount(0);
+  await nightfall(page);
+  await expect(page.getByRole("button", { name: /Have a good night/ })).toBeHidden();
+});
+
+test("choosing a date brings the light back", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(GO);
+  await page.clock.fastForward(4_000);
+  await expect(page.locator(".lights-out")).toBeAttached();
+  await page.getByLabel("Going later?").fill("2027-01-02T19:00");
+  await expect(page.locator(".lights-out")).toHaveCount(0);
+});
+
 test("a phone rule nobody meets says so and offers a way on", async ({ page }) => {
   await page.goto("/tonight/work?phone=fully");
   await expect(page.getByRole("heading", { name: "Nothing that strict." })).toBeVisible();

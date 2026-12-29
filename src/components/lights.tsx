@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const WAIT_MS = 3_000;
 const FADE_MS = 20_000;
-const TOUCHES = ["pointerdown", "keydown", "scroll"] as const;
+const TOUCHES = ["pointerdown", "keydown", "input", "scroll"] as const;
 
 type State = "lit" | "fading" | "dark";
 
@@ -55,9 +55,14 @@ export function Lights({ children }: { children: React.ReactNode }) {
     if (state === "dark") wake.current?.focus();
   }, [state]);
 
-  const comeBack = () => {
+  // Also ends a fade under way: a screen reader or voice control can click without any pointer or key event.
+  const keepLit = () => {
     setKeep(true);
     setState("lit");
+  };
+
+  const comeBack = () => {
+    keepLit();
     requestAnimationFrame(() => card.current?.focus());
   };
 
@@ -68,7 +73,7 @@ export function Lights({ children }: { children: React.ReactNode }) {
         {/* "Keep it lit" sits above the shade, so it stays readable until the dark. */}
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           {!keep && (
-            <button type="button" className={`button ${state === "dark" ? "" : "relative z-50"}`} onClick={() => setKeep(true)}>
+            <button type="button" className={`button ${state === "dark" ? "" : "relative z-50"}`} onClick={keepLit}>
               Keep it lit
             </button>
           )}
