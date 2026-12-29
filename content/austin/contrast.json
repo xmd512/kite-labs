@@ -1,0 +1,44 @@
+{
+  "slug": "contrast",
+  "name": "Cøntrast",
+  "category": "sauna",
+  "moods": [
+    "heat",
+    "quiet"
+  ],
+  "line": "A garden sauna for six people at most, with two cold plunges. Walk in.",
+  "about": "A traditional wood sauna, two plunges and an outdoor shower in a small courtyard, plus private infrared suites for one or two.",
+  "suits": "A small, quiet round without booking ahead.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "1915 E Martin Luther King Jr Blvd #101, Austin, TX 78702",
+  "access": "drop_in",
+  "visitPriceUsd": 29,
+  "prices": [
+    {
+      "what": "Garden, 60 minutes",
+      "cost": "$29"
+    },
+    {
+      "what": "Private suite",
+      "cost": "$49 alone, $65 for two"
+    }
+  ],
+  "hours": "Sun–Thu 10am–9pm, Fri–Sat 10am–10pm",
+  "age": null,
+  "bring": "A bathing suit for the garden. Towels are provided.",
+  "websiteUrl": "https://contrastatx.com/",
+  "bookingUrl": "https://contrastatx.com/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Cøntrast",
+      "url": "https://contrastatx.com/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

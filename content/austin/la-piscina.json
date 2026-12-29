@@ -1,0 +1,34 @@
+{
+  "slug": "la-piscina",
+  "name": "La Piscina",
+  "category": "bar",
+  "moods": [
+    "company"
+  ],
+  "line": "A rooftop bar and restaurant beside a pool, five floors above downtown.",
+  "about": "Texas-inspired Mexican food and drinks on the fifth-floor pool deck of the Austin Proper Hotel.",
+  "suits": "Drinks outside with a group.",
+  "status": "open",
+  "neighbourhood": "Downtown",
+  "address": "600 W 2nd St, 5th floor, Austin, TX 78701",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": "Daily 11am–10pm, brunch Sat–Sun 9am–4pm",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.properhotel.com/austin/restaurants-bars/la-piscina/",
+  "bookingUrl": "https://www.properhotel.com/austin/restaurants-bars/la-piscina/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "La Piscina",
+      "url": "https://www.properhotel.com/austin/restaurants-bars/la-piscina/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

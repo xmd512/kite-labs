@@ -1,0 +1,44 @@
+{
+  "slug": "the-pershing",
+  "name": "The Pershing",
+  "category": "members_club",
+  "moods": [
+    "company",
+    "work"
+  ],
+  "line": "A members’ house with its own concert hall, coworking and dinners.",
+  "about": "Members get the house, most concerts in Pershing Hall, coworking, tastings and poker nights, and can bring up to three guests.",
+  "suits": "Making friends over music rather than networking.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "2415B E 5th St, Unit B, Austin, TX 78702",
+  "access": "members",
+  "visitPriceUsd": null,
+  "prices": [
+    {
+      "what": "Membership, 3-month minimum",
+      "cost": "$400 a month"
+    },
+    {
+      "what": "Under 30",
+      "cost": "$150 a month"
+    }
+  ],
+  "hours": "House: Tue–Fri 4pm–12am, Sat 4pm–1am",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://thepershing.com/membership/",
+  "bookingUrl": "https://thepershing.com/membership/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "The Pershing, membership",
+      "url": "https://thepershing.com/membership/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

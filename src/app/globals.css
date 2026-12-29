@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* One sun. Every page sets where it is and what colour the sky is; the body
+   carries the values so they glide from page to page. */
+@property --field { syntax: "<color>"; inherits: true; initial-value: #a9bfe6; }
+@property --core { syntax: "<color>"; inherits: true; initial-value: #ff9c5b; }
+@property --sun-x { syntax: "<number>"; inherits: true; initial-value: 0.8; }
+@property --sun-y { syntax: "<number>"; inherits: true; initial-value: 0.6; }
+@property --sun-r { syntax: "<number>"; inherits: true; initial-value: 0.4; }
+@property --haze { syntax: "<number>"; inherits: true; initial-value: 0.3; }
+
+@theme inline {
+  --font-display: var(--font-anybody), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --color-ink: #10152b;
+  --color-pale: #f3efe4;
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    --night: #10152b;
+    min-height: 100svh;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    transition: --field 1.1s ease, --core 1.1s ease, --haze 1.1s ease,
+      --sun-x 1.4s cubic-bezier(0.3, 0, 0.1, 1), --sun-y 1.4s cubic-bezier(0.3, 0, 0.1, 1), --sun-r 1.4s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  /* The sun drops as you get closer to leaving. */
+  body:has([data-scene="tonight"]) { --sun-x: 0.62; --sun-y: 0.5; --sun-r: 0.4; }
+  body:has([data-scene="place"]) { --sun-x: 0.7; --sun-y: 0.56; --sun-r: 0.34; }
+  body:has([data-scene="page"]) { --sun-x: 0.9; --sun-y: 0.12; --sun-r: 0.16; }
+
+  body:has([data-mood="heat"]), body:has(button[data-light="heat"]:is(:hover, :focus-visible, :active)) {
+    --field: #ff7b3a; --core: #ffc24d; --haze: 1; --night: #2b0f06;
+  }
+  body:has([data-mood="quiet"]), body:has(button[data-light="quiet"]:is(:hover, :focus-visible, :active)) {
+    --field: #a8c4b4; --core: #e6f0d8; --haze: 0; --night: #0e1f18;
+  }
+  body:has([data-mood="move"]), body:has(button[data-light="move"]:is(:hover, :focus-visible, :active)) {
+    --field: #6fa0ff; --core: #d8ff5e; --haze: 0.15; --night: #081536;
+  }
+  body:has([data-mood="work"]), body:has(button[data-light="work"]:is(:hover, :focus-visible, :active)) {
+    --field: #ffc93c; --core: #fff1b8; --haze: 0.05; --night: #291d02;
+  }
+  body:has([data-mood="company"]), body:has(button[data-light="company"]:is(:hover, :focus-visible, :active)) {
+    --field: #ff8da1; --core: #ffd0a8; --haze: 0.5; --night: #2e0a18;
+  }
+  /* The card slides in front of the sun. */
+  body:has([data-scene="go"][data-mood]) { --sun-x: 0.5; --sun-y: 0.5; --sun-r: 0.56; }
+  @media (min-width: 48rem) { body:has([data-scene="go"][data-mood]) { --sun-r: 0.42; } }
+
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 0.08em; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
+    *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .sky {
+    position: fixed; inset: 0; z-index: -1; width: 100%; height: 100lvh; pointer-events: none;
+    /* Stands in until the canvas draws, and for good without WebGL. */
+    background: radial-gradient(
+      circle at calc(var(--sun-x) * 100%) calc(var(--sun-y) * 100%),
+      var(--core) 0, var(--core) calc(var(--sun-r) * 88vmin), var(--field) calc(var(--sun-r) * 112vmin)
+    );
+  }
+  .sky canvas { width: 100%; height: 100%; display: block; }
+
+  /* On the home screen there is no browser bar, so clear the notch. */
+  .top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+  @media (display-mode: standalone) { .browser-only { display: none; } }
+
+  .shell { padding-inline: clamp(1.25rem, 5vw, 5rem); }
+
+  .link { display: inline-flex; align-items: center; min-height: 44px; text-decoration-line: underline; font-weight: 600; }
+  .link:hover { text-decoration-thickness: 0.16em; }
+
+  /* Moods: the words are the interface. They widen as their light comes on. */
+  .mood {
+    display: block; width: fit-content; min-height: 44px; padding-block: 0.04em; text-align: left; cursor: pointer;
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(3.5rem, min(19vw, 12.2svh), 9.5rem);
+    line-height: 0.9; letter-spacing: -0.03em; font-stretch: 78%;
+    transition: font-stretch 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mood:is(:hover, :focus-visible, :active) { font-stretch: 84%; }
+  @media (min-width: 48rem) { .mood:is(:hover, :focus-visible, :active) { font-stretch: 122%; } }
+
+  .title {
+    font-weight: 800; font-stretch: 84%; line-height: 0.9; letter-spacing: -0.03em; overflow-wrap: break-word;
+    font-size: clamp(3.25rem, 15vw, 9rem);
+  }
+
+  .phone-choice { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .phone-choice label {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.95rem; cursor: pointer;
+    border: 2px solid var(--color-ink); border-radius: 999px; font-weight: 600; line-height: 1.2;
+  }
+  .phone-choice label:has(:checked) { background: var(--color-ink); color: var(--color-pale); }
+  .phone-choice label:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+  /* Three places, side by side on a phone, all at once on a wide screen. */
+  .three {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 26rem); gap: 0;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .three::-webkit-scrollbar { display: none; }
+  .three > li { scroll-snap-align: start; }
+  .three > li + li { border-left: 2px solid var(--color-ink); }
+  .three > li > a { padding-inline: clamp(1.25rem, 2vw, 1.75rem); }
+  .three > li:first-child > a { padding-left: clamp(1.25rem, 5vw, 5rem); }
+  @media (min-width: 64rem) { .three { grid-auto-columns: minmax(0, 1fr); } }
+
+  .night { background: var(--night); color: var(--color-pale); }
+  .dusk { height: 9rem; background: linear-gradient(to bottom, transparent, var(--night)); }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0.75rem 1.75rem; cursor: pointer;
+    border-radius: 999px; font-family: var(--font-display); font-weight: 750; font-size: 1.25rem; line-height: 1.1; text-decoration: none;
+    background: var(--color-pale); color: var(--color-ink);
+  }
+  /* Never change a button's size on hover: in a wrapped row it can jump away from the finger. */
+  .button:hover { text-decoration: underline; text-decoration-thickness: 0.1em; }
+  .button-ink { background: var(--color-ink); color: var(--color-pale); }
+
+  .field {
+    min-height: 52px; width: 100%; padding: 0.6rem 1rem; border: 2px solid currentColor; border-radius: 0.75rem; background: transparent; font-size: 1.0625rem;
+  }
+
+  .prose { max-width: 38rem; }
+  .prose h2 { font-size: 1.75rem; font-weight: 750; line-height: 1.1; margin-top: 2.5rem; margin-bottom: 0.6rem; }
+  .prose p, .prose ul { margin-bottom: 1rem; }
+  .prose pre { overflow-x: auto; padding: 1rem; border-radius: 0.75rem; background: var(--color-ink); color: var(--color-pale); font-size: 0.9rem; }
+
+  .card { background: var(--color-pale); color: var(--color-ink); border-radius: 1.75rem; }
+  .lights-out { position: fixed; inset: 0; z-index: 40; background: #000; color: #8d8778; }
+}

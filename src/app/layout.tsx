@@ -1,30 +1,34 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "@/styles/globals.css";
-import { Footer } from "@/components/footer";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { SITE } from "@/domain/describe";
+import { Offline } from "@/components/offline";
+import { SKY } from "@/light/skies";
+import { Sky } from "@/light/sky";
+import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody" });
+const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 export const metadata: Metadata = {
-  title: "Kite - Find humans, hangout",
-  description: "Connect with like-minded people through Meetup and Eventbrite, and jump into quick voice and video chats.",
+  metadataBase: new URL(SITE),
+  title: { default: "Kite: good places to put your phone away in Austin", template: "%s | Kite" },
+  description:
+    "Three good places to be in person in Austin tonight, and what each one says about phones. Bathhouses, saunas, padel, coworking, rooftops and clubs.",
+  openGraph: { siteName: "Kite", type: "website" },
+  appleWebApp: { capable: true, title: "Kite", statusBarStyle: "default" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: SKY.dusk.field };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <div className="min-h-screen bg-background flex flex-col">
-          <main className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </div>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
+      <body>
+        <Sky />
+        {children}
+        <Offline />
       </body>
     </html>
   );
-} 
+}

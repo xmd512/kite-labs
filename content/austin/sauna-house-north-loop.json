@@ -1,0 +1,55 @@
+{
+  "slug": "sauna-house-north-loop",
+  "name": "Sauna House",
+  "category": "sauna",
+  "moods": [
+    "heat",
+    "quiet"
+  ],
+  "line": "Wood-burning saunas and cold plunges in a mostly open-air garden. Your phone stays in a locker.",
+  "about": "A shared, co-ed bathhouse, swimsuits on: wood-burning Finnish saunas, cold plunges and heated lounge benches. A visit is 75 minutes. A permanent building is planned next door.",
+  "suits": "A first sauna, or an hour nobody can reach you.",
+  "status": "open",
+  "neighbourhood": "North Loop",
+  "address": "1507 W North Loop Blvd, Austin, TX 78756",
+  "access": "drop_in",
+  "visitPriceUsd": 50,
+  "prices": [
+    {
+      "what": "One 75-minute visit",
+      "cost": "from $50"
+    },
+    {
+      "what": "Two visits a month",
+      "cost": "$60 a month"
+    },
+    {
+      "what": "Unlimited visits",
+      "cost": "$200 a month"
+    }
+  ],
+  "hours": "Mon 4pm–10pm, Tue closed, Wed–Fri 12pm–10pm, Sat–Sun 9am–10pm",
+  "age": "18 and up, or 14 and up with a guardian",
+  "bring": "A swimsuit and a reusable water bottle (no glass). Towels are provided.",
+  "websiteUrl": "https://www.saunahouse.com/pages/austin-north-loop",
+  "bookingUrl": "https://www.saunahouse.com/pages/austin-north-loop",
+  "phone": {
+    "level": "phone_free",
+    "summary": "Phones stay in your locker. If you need yours, step into the lobby.",
+    "quote": "Silence your phone when you arrive and leave it in your locker.",
+    "sourceUrl": "https://www.saunahouse.com/pages/house-rules",
+    "photos": "A quick photo on the way out is fine.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Sauna House Austin",
+      "url": "https://www.saunahouse.com/pages/austin-north-loop"
+    },
+    {
+      "label": "House rules",
+      "url": "https://www.saunahouse.com/pages/house-rules"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

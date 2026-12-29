@@ -1,0 +1,52 @@
+{
+  "slug": "mantle",
+  "name": "Mantle Thermal Haus",
+  "category": "sauna",
+  "moods": [
+    "heat",
+    "quiet"
+  ],
+  "line": "A calm sauna and plunge space in East Austin, run mostly for members.",
+  "about": "An indoor and outdoor contrast space with hour-long sauna and plunge sessions, red light and massage. It sells single sessions as well as memberships.",
+  "suits": "A weekly habit.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "2204 Curtis Ave, Austin, TX 78722",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [
+    {
+      "what": "Four sessions a month",
+      "cost": "$100 a month, presale"
+    },
+    {
+      "what": "Unlimited sessions",
+      "cost": "$250 a month, presale"
+    }
+  ],
+  "hours": "Mon 7am–11am, Tue–Sat 9am–7pm, Sun 10am–5pm",
+  "age": null,
+  "bring": "A swimsuit or athletic clothes and a water bottle. Sandals and a towel help.",
+  "websiteUrl": "https://www.mantlethermal.com/",
+  "bookingUrl": "https://www.mantlethermal.com/visit",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Mantle, visit",
+      "url": "https://www.mantlethermal.com/visit"
+    },
+    {
+      "label": "Mantle, membership",
+      "url": "https://www.mantlethermal.com/membership"
+    },
+    {
+      "label": "City Saunas, for the hours",
+      "url": "https://citysaunas.com/sauna-austin/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

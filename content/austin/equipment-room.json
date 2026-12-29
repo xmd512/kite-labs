@@ -1,0 +1,35 @@
+{
+  "slug": "equipment-room",
+  "name": "Equipment Room",
+  "category": "bar",
+  "moods": [
+    "quiet",
+    "company"
+  ],
+  "line": "A basement listening bar where the records matter more than the room.",
+  "about": "A hi-fi bar beneath Hotel Magdalena, modelled on Japanese jazz cafes, with a large record collection. Some tables are kept for walk-ins.",
+  "suits": "Listening to a whole side of a record together.",
+  "status": "open",
+  "neighbourhood": "South Congress",
+  "address": "1101 Music Ln, Austin, TX 78704",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": "Mon–Thu 5pm–12am, Fri 5pm–2am, Sat 2pm–2am, Sun closed",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://equipmentroom.com/",
+  "bookingUrl": "https://equipmentroom.com/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Equipment Room",
+      "url": "https://equipmentroom.com/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

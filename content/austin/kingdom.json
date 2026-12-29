@@ -1,0 +1,43 @@
+{
+  "slug": "kingdom",
+  "name": "Kingdom",
+  "category": "bar",
+  "moods": [
+    "company",
+    "move"
+  ],
+  "line": "An electronic music club that covers phone cameras and asks you to look at the dance floor.",
+  "about": "A club in the Red River Cultural District. It brought in its phone rule on October 23, 2026.",
+  "suits": "Dancing without being filmed.",
+  "status": "open",
+  "neighbourhood": "Red River",
+  "address": "505 E 7th St, Austin, TX 78701",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": null,
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://kingdomnightclub.com/",
+  "bookingUrl": "https://kingdomnightclub.com/",
+  "phone": {
+    "level": "discouraged",
+    "summary": "Phone cameras are covered, and you’re asked to keep your phone put away.",
+    "quote": "We ask that you keep your phone tucked away and give yourself to the dance floor.",
+    "sourceUrl": "https://www.yahoo.com/lifestyle/articles/kingdom-makes-austin-nightclub-phone-190449442.html",
+    "saidBy": "Kingdom, quoted by the Austin American-Statesman",
+    "photos": "“All phone cameras will be covered every night.”",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Kingdom",
+      "url": "https://kingdomnightclub.com/"
+    },
+    {
+      "label": "Austin American-Statesman, Oct 2026",
+      "url": "https://www.yahoo.com/lifestyle/articles/kingdom-makes-austin-nightclub-phone-190449442.html"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

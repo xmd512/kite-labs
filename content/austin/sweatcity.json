@@ -1,0 +1,54 @@
+{
+  "slug": "sweatcity",
+  "name": "Sweatcity",
+  "category": "sauna",
+  "moods": [
+    "heat",
+    "company"
+  ],
+  "line": "A cedar sauna and two plunges in a courtyard near Barton Springs. Stay as long as you like.",
+  "about": "An outdoor Finnish sauna at 185°F with plunges at 45° and 55°, in the middle of Casa de Luz Village. A host shows first-timers around.",
+  "suits": "Going from sauna to plunge until the string lights come on.",
+  "status": "open",
+  "neighbourhood": "Zilker",
+  "address": "1701 Toomey Rd, Austin, TX 78704",
+  "access": "drop_in",
+  "visitPriceUsd": 49,
+  "prices": [
+    {
+      "what": "One session",
+      "cost": "$49"
+    },
+    {
+      "what": "Four sessions, shareable",
+      "cost": "$180"
+    },
+    {
+      "what": "Unlimited",
+      "cost": "$200 a month"
+    }
+  ],
+  "hours": "Daily 9am–9pm",
+  "age": null,
+  "bring": "Swimwear and a change of clothes. Towel, soap and locker are provided.",
+  "websiteUrl": "https://www.sweatcityatx.com/",
+  "bookingUrl": "https://www.sweatcityatx.com/book",
+  "phone": {
+    "level": "discouraged",
+    "summary": "There’s no rule, but they suggest leaving it out.",
+    "quote": "There's no phone rule. Most people find the session better without one: it's easier to be present, it's quieter for everyone, and phones overheat in the sauna.",
+    "sourceUrl": "https://www.sweatcityatx.com/experience",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Sweatcity",
+      "url": "https://www.sweatcityatx.com/"
+    },
+    {
+      "label": "Sweatcity, the experience",
+      "url": "https://www.sweatcityatx.com/experience"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
