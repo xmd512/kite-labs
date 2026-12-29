@@ -1,0 +1,35 @@
+{
+  "slug": "proper-club",
+  "name": "Proper Club",
+  "category": "members_club",
+  "moods": [
+    "company",
+    "move"
+  ],
+  "line": "A small membership for a downtown rooftop pool, gym and recovery rooms.",
+  "about": "A social and wellness membership at the Austin Proper Hotel: rooftop pool on set days, gym, spa perks and members’ events. You apply, and places are limited.",
+  "suits": "Swimming on a roof on a weekday.",
+  "status": "open",
+  "neighbourhood": "Downtown",
+  "address": "600 W 2nd St, Austin, TX 78701",
+  "access": "invite",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": null,
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.properhotel.com/austin/membership-5/",
+  "bookingUrl": "https://www.properhotel.com/austin/membership-5/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Proper Club",
+      "url": "https://www.properhotel.com/austin/membership-5/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

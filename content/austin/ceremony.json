@@ -1,0 +1,43 @@
+{
+  "slug": "ceremony",
+  "name": "Ceremony",
+  "category": "bathhouse",
+  "moods": [
+    "heat",
+    "company"
+  ],
+  "line": "A colourful, talkative bathhouse on South Lamar with two cedar saunas.",
+  "about": "A 16-person sauna and plunge inside, an 8-person sauna and plunge outside, plus massage and body scrubs. The Austin Chronicle named it Most Social Bathhouse in 2025.",
+  "suits": "Meeting people between rounds.",
+  "status": "open",
+  "neighbourhood": "South Lamar",
+  "address": "1706 S Lamar Blvd, Austin, TX 78704",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": "Mon–Fri 10am–11pm, Sat–Sun 8am–11pm",
+  "age": null,
+  "bring": "A swimsuit (required), a water bottle and a change of clothes. Towels are provided.",
+  "websiteUrl": "https://ceremonyspa.com/",
+  "bookingUrl": "https://ceremonyspa.com/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Ceremony",
+      "url": "https://ceremonyspa.com/"
+    },
+    {
+      "label": "Ceremony FAQ",
+      "url": "https://ceremonyspa.com/faq/"
+    },
+    {
+      "label": "Contrast therapy at Ceremony",
+      "url": "https://ceremonyspa.com/contrasttherapy/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

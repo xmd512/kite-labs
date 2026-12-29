@@ -1,0 +1,48 @@
+{
+  "slug": "switchyards-east-austin",
+  "name": "Switchyards East Austin",
+  "category": "coworking",
+  "moods": [
+    "work",
+    "quiet"
+  ],
+  "line": "An old auto shop full of desks, free coffee and a silent library. Open all night.",
+  "about": "A 90-year-old auto repair shop turned neighbourhood work club. The library is silent, the cafe is for talking, and calls go in soundproof booths.",
+  "suits": "Deep work near other people.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "1408 E 13th St, Austin, TX 78702",
+  "access": "drop_in",
+  "visitPriceUsd": 49,
+  "prices": [
+    {
+      "what": "One day",
+      "cost": "$49, credited if you join"
+    },
+    {
+      "what": "Membership",
+      "cost": "$129 a month, or $100 a month paid yearly"
+    }
+  ],
+  "hours": "Always open",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.switchyards.com/austin/east-austin",
+  "bookingUrl": "https://www.switchyards.com/austin/east-austin",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Switchyards East Austin",
+      "url": "https://www.switchyards.com/austin/east-austin"
+    },
+    {
+      "label": "Switchyards FAQ",
+      "url": "https://www.switchyards.com/faq"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

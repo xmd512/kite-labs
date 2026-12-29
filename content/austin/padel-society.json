@@ -1,0 +1,52 @@
+{
+  "slug": "padel-society",
+  "name": "Padel Society",
+  "category": "padel",
+  "moods": [
+    "move",
+    "company"
+  ],
+  "line": "Six air-conditioned indoor courts with a bar between them.",
+  "about": "An indoor club in southeast Austin, open to anyone. It runs clinics and open play, and can help you find a game.",
+  "suits": "Playing in August.",
+  "status": "open",
+  "neighbourhood": "Southeast Austin",
+  "address": "6320 E Stassney Ln, Suite 240, Austin, TX 78744",
+  "access": "drop_in",
+  "visitPriceUsd": 25,
+  "prices": [
+    {
+      "what": "Off-peak, each",
+      "cost": "$25"
+    },
+    {
+      "what": "Peak, each",
+      "cost": "$35"
+    },
+    {
+      "what": "Bronze membership",
+      "cost": "$119 a month plus $149 to join"
+    }
+  ],
+  "hours": "Daily 7am–11pm",
+  "age": null,
+  "bring": "Non-marking court shoes. Rackets can be rented.",
+  "websiteUrl": "https://playtomic.com/clubs/padel-society-atx",
+  "bookingUrl": "https://playtomic.com/clubs/padel-society-atx",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Padeli, checked with the club’s site Oct 2026",
+      "url": "https://padeli.com/clubs/us/austin/padel-society/"
+    },
+    {
+      "label": "Playtomic",
+      "url": "https://playtomic.com/clubs/padel-society-atx"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

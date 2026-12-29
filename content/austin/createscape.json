@@ -1,0 +1,44 @@
+{
+  "slug": "createscape",
+  "name": "Createscape",
+  "category": "coworking",
+  "moods": [
+    "work",
+    "company"
+  ],
+  "line": "An independent, colourful coworking space you can use for $25 a day.",
+  "about": "Locally owned since 2014. Monitors, printing, coffee and call rooms come with every pass.",
+  "suits": "A cheap, friendly desk for the day.",
+  "status": "open",
+  "neighbourhood": "East Austin",
+  "address": "701 Tillery St #12, Austin, TX 78702",
+  "access": "drop_in",
+  "visitPriceUsd": 25,
+  "prices": [
+    {
+      "what": "One weekday",
+      "cost": "$25"
+    },
+    {
+      "what": "Membership",
+      "cost": "$189 a month"
+    }
+  ],
+  "hours": "Lobby Mon–Fri 9am–5pm. Members any time.",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.createscapework.co/",
+  "bookingUrl": "https://www.createscapework.co/",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Createscape",
+      "url": "https://www.createscapework.co/"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}

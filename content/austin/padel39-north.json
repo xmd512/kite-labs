@@ -1,0 +1,36 @@
+{
+  "slug": "padel39-north",
+  "name": "Padel39 North Austin",
+  "category": "padel",
+  "moods": [
+    "move",
+    "company",
+    "heat"
+  ],
+  "line": "Nine lit courts with a bar, a sauna and a cold plunge to follow.",
+  "about": "The first Padel39 club, near the Domain. The clubhouse has a sauna, cold plunge, recovery area, bar and desks to work at.",
+  "suits": "A match, a sauna and a drink in one evening.",
+  "status": "open",
+  "neighbourhood": "North Austin",
+  "address": "2510 Rutland Dr, Austin, TX 78758",
+  "access": "drop_in",
+  "visitPriceUsd": null,
+  "prices": [],
+  "hours": "Mon–Fri 7am–10:30pm, Sat 7:30am–10:30pm, Sun 7:30am–9pm",
+  "age": null,
+  "bring": null,
+  "websiteUrl": "https://www.padel39.com/clubs/north-austin-tx",
+  "bookingUrl": "https://www.padel39.com/clubs/north-austin-tx",
+  "phone": {
+    "level": "not_stated",
+    "summary": "We found no phone rule on its website. Ask when you book.",
+    "checkedAt": "2026-12-28"
+  },
+  "sources": [
+    {
+      "label": "Padel39 North Austin",
+      "url": "https://www.padel39.com/clubs/north-austin-tx"
+    }
+  ],
+  "checkedAt": "2026-12-28"
+}
