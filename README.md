@@ -21,3 +21,7 @@ Copy `.env.example` to `.env.local` to turn on the waitlist. Everything else wor
 
 - [How it is built](docs/ARCHITECTURE.md)
 - [Adding or rechecking a place](docs/PLACES.md)
+
+## iPhone app
+
+`mobile/` holds an Expo app that shares this code. See [docs/IPHONE.md](docs/IPHONE.md).

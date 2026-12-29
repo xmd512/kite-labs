@@ -19,6 +19,7 @@ Next.js ships its own docs: read `node_modules/next/dist/docs/` before using an 
 - `src/data`: loading places, saving waitlist sign-ups.
 - `src/app`: routes only. Pages, JSON API, MCP and Markdown all call `src/domain`.
 - `src/components`, `src/light`: interface and the WebGL light.
+- `mobile/`: the iPhone app (Expo). It imports `src/domain`, `src/light` and `content/`; read `docs/IPHONE.md`. Keep those three free of Next.js, Node and browser-only code where the app imports them.
 
 ## Rules
 

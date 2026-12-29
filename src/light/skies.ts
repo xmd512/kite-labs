@@ -1,4 +1,4 @@
-import type { Mood } from "@/domain/place";
+import type { Mood } from "../domain/place";
 
 /** The skies in globals.css, for the places that can't read CSS: browser bars, share images, the app manifest. */
 export const SKY: Record<Mood | "dusk", { field: string; core: string }> = {
